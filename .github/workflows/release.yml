@@ -70,16 +70,16 @@ jobs:
         env:
           TARGET: ${{ matrix.target }}
           ARCHIVE_STEM:
-            oss-cells-${{ needs.verify.outputs.version }}-${{ matrix.target }}
+            git-cells-${{ needs.verify.outputs.version }}-${{ matrix.target }}
         run: |
           mkdir "$ARCHIVE_STEM"
           cp LICENSE README.md CHANGELOG.md "$ARCHIVE_STEM"/
           if [[ "$TARGET" == *windows* ]]; then
-            cp "target/$TARGET/release/oss-cells.exe" "$ARCHIVE_STEM"/
+            cp "target/$TARGET/release/git-cells.exe" "$ARCHIVE_STEM"/
             archive="$ARCHIVE_STEM.zip"
             7z a -tzip "$archive" "$ARCHIVE_STEM" > /dev/null
           else
-            cp "target/$TARGET/release/oss-cells" "$ARCHIVE_STEM"/
+            cp "target/$TARGET/release/git-cells" "$ARCHIVE_STEM"/
             archive="$ARCHIVE_STEM.tar.gz"
             tar -czf "$archive" "$ARCHIVE_STEM"
           fi
@@ -106,10 +106,10 @@ jobs:
         with:
           name: ${{ matrix.target }}
           path: |
-            oss-cells-*.tar.gz
-            oss-cells-*.zip
-            oss-cells-*.sha256
-            oss-cells-*.sigstore.json
+            git-cells-*.tar.gz
+            git-cells-*.zip
+            git-cells-*.sha256
+            git-cells-*.sigstore.json
           if-no-files-found: error
 
   release:

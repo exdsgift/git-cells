@@ -1,4 +1,4 @@
-//! oss-cells: draw the open-source projects a GitHub account contributes to as a living pixel-art
+//! git-cells: draw the open-source projects a GitHub account contributes to as a living pixel-art
 //! colony, a looping GIF for a profile README.
 
 mod collect;
@@ -15,9 +15,9 @@ use std::{env, fs};
 fn usage() -> String {
     let side = render::SIDE;
     format!(
-        "Usage: oss-cells collect LOGIN --output DIR
-       oss-cells render DIR --output-dir OUT [--max-cells N]
-       oss-cells --help | --version
+        "Usage: git-cells collect LOGIN --output DIR
+       git-cells render DIR --output-dir OUT [--max-cells N]
+       git-cells --help | --version
 
 collect  Writes LOGIN's public contributions to other accounts' repositories, summed per owner
          over every year since the account was created, to DIR/snapshot.json, and the logos of
@@ -30,7 +30,7 @@ render   Draws the N owners with the most contributions in a collected DIR into 
          only once it is complete.
 
 Errors go to stderr and exit 1; invalid usage exits 2.
-Example: oss-cells collect octocat --output snapshot && oss-cells render snapshot --output-dir cells",
+Example: git-cells collect octocat --output snapshot && git-cells render snapshot --output-dir cells",
         max = render::MAX_CELLS,
         frames = render::FRAMES,
         seconds = render::FRAMES / render::FPS,
@@ -47,7 +47,7 @@ fn main() -> ExitCode {
             return ExitCode::SUCCESS;
         }
         [Some("--version" | "-V")] => {
-            println!("oss-cells {}", env!("CARGO_PKG_VERSION"));
+            println!("git-cells {}", env!("CARGO_PKG_VERSION"));
             return ExitCode::SUCCESS;
         }
         [Some("collect"), Some(login), Some("--output"), _]
@@ -66,7 +66,7 @@ fn main() -> ExitCode {
     match result {
         Ok(()) => ExitCode::SUCCESS,
         Err(e) => {
-            eprintln!("oss-cells: {e}");
+            eprintln!("git-cells: {e}");
             ExitCode::FAILURE
         }
     }
