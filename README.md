@@ -1,6 +1,6 @@
-# oss-cells
+# git-cells
 
-oss-cells draws the open-source projects a GitHub account contributes to as a
+git-cells draws the open-source projects a GitHub account contributes to as a
 living pixel-art colony. Each cell is one project's owner, an organisation or a
 user, grown by your contributions to its public repositories and coloured from
 its real logo, which sits crisp inside a wobbling nucleus. The cells breathe,
@@ -21,7 +21,7 @@ profile README as a looping GIF, and the same tool runs from the command line.
 ├── .github/      CI, the release and end-to-end workflows, and Dependabot
 ├── docs/         the getting-started guide and the sample colony
 ├── examples/     the profile workflow to copy
-├── src/          the oss-cells command: collect, logos, and the renderer
+├── src/          the git-cells command: collect, logos, and the renderer
 └── action.yml    the GitHub Action
 ```
 
@@ -33,7 +33,7 @@ profile README as a looping GIF, and the same tool runs from the command line.
   your profile repository's workflow with its built-in token; there is nothing
   to install and no secret to set.
 - For the command line: a binary from the
-  [releases page](https://github.com/exdsgift/oss-cells/releases), or Rust at
+  [releases page](https://github.com/exdsgift/git-cells/releases), or Rust at
   or above the `rust-version` in [Cargo.toml](Cargo.toml), plus the
   [GitHub CLI](https://cli.github.com), authenticated, and `curl`.
 

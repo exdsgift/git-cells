@@ -12,9 +12,9 @@ file". To give it a colony that redraws every day:
 
 1. **Add the workflow.** Copy
    [examples/profile-workflow.yml](../examples/profile-workflow.yml) into that
-   repository as `.github/workflows/oss-cells.yml`. On github.com: open the
+   repository as `.github/workflows/git-cells.yml`. On github.com: open the
    repository, choose Add file, then Create new file, type
-   `.github/workflows/oss-cells.yml` as the name, paste the example, and commit.
+   `.github/workflows/git-cells.yml` as the name, paste the example, and commit.
 
 2. **Embed the colony** in the repository's `README.md`, wherever you want it:
 
@@ -25,7 +25,7 @@ file". To give it a colony that redraws every day:
    The GIF is drawn at exactly twice its pixel-art size, so `width="256"` shows
    it sharp, without blurring.
 
-3. **Run it once.** Open the repository's Actions tab, choose oss-cells, then
+3. **Run it once.** Open the repository's Actions tab, choose git-cells, then
    Run workflow, so the first colony appears without waiting for the night.
    After a minute or two the workflow commits `cells/cells.gif` and your profile
    shows it.
@@ -34,7 +34,7 @@ That is the whole setup: no token to create, no secret to store, nothing to
 install. The workflow uses the token GitHub gives every run.
 
 From then on the workflow runs every day at 00:35 UTC, and again whenever the
-workflow file changes. Its `oss-cells` step is this repository's Action. It
+workflow file changes. Its `git-cells` step is this repository's Action. It
 collects your public contributions and the projects' logos, and renders
 `cells.gif` into `cells/`. The Action never commits. The workflow's last step
 commits `cells/cells.gif` only when it changed, so a day that adds no new
@@ -58,7 +58,7 @@ other.
 
 ### Options
 
-Set these under `with:` in the workflow's `oss-cells` step. Pushing the change
+Set these under `with:` in the workflow's `git-cells` step. Pushing the change
 runs the workflow and redraws the colony.
 
 | Input        | Default              | Meaning                                                      |
@@ -77,7 +77,7 @@ built-in token reaches only the profile repository, for one job, with the
 workflow's permissions; a personal access token would hand over everything it
 can reach.
 
-The example uses `exdsgift/oss-cells@v0`. Each way of referencing the Action
+The example uses `exdsgift/git-cells@v0`. Each way of referencing the Action
 fixes something different:
 
 - `@v0` runs whichever release `v0` points to, and it moves to each compatible
@@ -121,7 +121,7 @@ activity such as a push. A colony changes only when your contributions do, so
 on its own it may add no commit for weeks and its schedule can pause; a koi in
 the same repository keeps it active. A paused schedule does not resume by
 itself: re-enable it from the Actions tab or with
-`gh workflow enable oss-cells.yml`.
+`gh workflow enable git-cells.yml`.
 
 ## From the Command Line
 
@@ -129,16 +129,16 @@ Install one of two ways. With Rust at or above the `rust-version` in
 [Cargo.toml](../Cargo.toml):
 
 ```sh
-cargo install --git https://github.com/exdsgift/oss-cells --locked
+cargo install --git https://github.com/exdsgift/git-cells --locked
 ```
 
 Or download the archive for your platform from the
-[releases page](https://github.com/exdsgift/oss-cells/releases), a `.tar.gz`
+[releases page](https://github.com/exdsgift/git-cells/releases), a `.tar.gz`
 for Linux and macOS or a `.zip` for Windows. Each archive has a `.sha256` file
 beside it; check the download with `shasum -a 256 -c` on macOS, `sha256sum -c`
-on Linux, or `certutil -hashfile` on Windows, then put `oss-cells` on your
+on Linux, or `certutil -hashfile` on Windows, then put `git-cells` on your
 `PATH`. macOS may refuse to open a binary it downloaded;
-`xattr -d com.apple.quarantine oss-cells` clears that flag.
+`xattr -d com.apple.quarantine git-cells` clears that flag.
 
 Each archive also has a `.sigstore.json` attestation, which proves this
 repository's release workflow built the archive from the version's tag; the
@@ -147,8 +147,8 @@ checksum cannot. Check it with the archive's name and version in place of
 
 ```sh
 gh attestation verify ARCHIVE --bundle ARCHIVE.sigstore.json \
-  --repo exdsgift/oss-cells \
-  --signer-workflow exdsgift/oss-cells/.github/workflows/release.yml \
+  --repo exdsgift/git-cells \
+  --signer-workflow exdsgift/git-cells/.github/workflows/release.yml \
   --source-ref refs/tags/vVERSION --deny-self-hosted-runners
 ```
 
@@ -156,8 +156,8 @@ Collection goes through the [GitHub CLI](https://cli.github.com), so install it
 and sign in once with `gh auth login`; the logos come through `curl`. Then:
 
 ```sh
-oss-cells collect octocat --output snapshot
-oss-cells render snapshot --output-dir cells
+git-cells collect octocat --output snapshot
+git-cells render snapshot --output-dir cells
 ```
 
 `collect` writes `snapshot/snapshot.json`, the owners with their contribution
@@ -176,4 +176,4 @@ your `gh` token for it first. Otherwise GitHub hides your contributions to that
 organisation from the token and its cell is missing.
 
 Both commands print errors to standard error and exit 1; invalid usage exits 2.
-`oss-cells --help` prints the full usage and `oss-cells --version` the version.
+`git-cells --help` prints the full usage and `git-cells --version` the version.

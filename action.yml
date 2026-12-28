@@ -1,4 +1,4 @@
-name: oss-cells
+name: git-cells
 description:
   Draw the open-source projects a GitHub account contributes to as a living
   pixel-art colony GIF for a profile README.
@@ -28,7 +28,7 @@ inputs:
 runs:
   using: composite
   steps:
-    - name: Download the oss-cells release this Action belongs to
+    - name: Download the git-cells release this Action belongs to
       shell: bash
       env:
         GH_TOKEN: ${{ inputs.token }}
@@ -36,7 +36,7 @@ runs:
         version=$(grep -m1 '^version' "$GITHUB_ACTION_PATH/Cargo.toml" | cut -d'"' -f2)
         # Written here rather than read from Cargo.toml, so a change to the crate's
         # metadata cannot send the download, or its verification, anywhere else.
-        repository=exdsgift/oss-cells
+        repository=exdsgift/git-cells
         case "$RUNNER_OS-$RUNNER_ARCH" in
           Linux-X64) target=x86_64-unknown-linux-musl ;;
           Linux-ARM64) target=aarch64-unknown-linux-musl ;;
@@ -44,16 +44,16 @@ runs:
           macOS-ARM64) target=aarch64-apple-darwin ;;
           Windows-X64) target=x86_64-pc-windows-msvc ;;
           *)
-            echo "oss-cells has no build for $RUNNER_OS $RUNNER_ARCH; use ubuntu-latest" >&2
+            echo "git-cells has no build for $RUNNER_OS $RUNNER_ARCH; use ubuntu-latest" >&2
             exit 1
             ;;
         esac
         if [ "$RUNNER_OS" = Windows ]; then
-          archive="oss-cells-$version-$target.zip"
+          archive="git-cells-$version-$target.zip"
         else
-          archive="oss-cells-$version-$target.tar.gz"
+          archive="git-cells-$version-$target.tar.gz"
         fi
-        install_dir="$RUNNER_TEMP/oss-cells"
+        install_dir="$RUNNER_TEMP/git-cells"
         mkdir -p "$install_dir"
         if ! gh release download "v$version" --repo "$repository" --dir "$install_dir" \
             --pattern "$archive" --pattern "$archive.sigstore.json"; then
@@ -83,20 +83,20 @@ runs:
             ;;
           *) tar -xzf "$archive" ;;
         esac
-        echo "$install_dir/oss-cells-$version-$target" >> "$GITHUB_PATH"
+        echo "$install_dir/git-cells-$version-$target" >> "$GITHUB_PATH"
     - name: Collect the account's contributions and the owners' logos
       shell: bash
       env:
         GH_TOKEN: ${{ inputs.token }}
         CELLS_LOGIN: ${{ inputs.login }}
       run:
-        oss-cells collect "$CELLS_LOGIN" --output
-        "$RUNNER_TEMP/oss-cells-snapshot"
+        git-cells collect "$CELLS_LOGIN" --output
+        "$RUNNER_TEMP/git-cells-snapshot"
     - name: Render the colony
       shell: bash
       env:
         CELLS_OUTPUT_DIR: ${{ inputs.output-dir }}
         CELLS_MAX_CELLS: ${{ inputs.max-cells }}
       run:
-        oss-cells render "$RUNNER_TEMP/oss-cells-snapshot" --output-dir
+        git-cells render "$RUNNER_TEMP/git-cells-snapshot" --output-dir
         "$CELLS_OUTPUT_DIR" --max-cells "$CELLS_MAX_CELLS"

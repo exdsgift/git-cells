@@ -1,6 +1,6 @@
 name: End to end
 
-# Build oss-cells from this checkout, collect the repository owner's real contributions
+# Build git-cells from this checkout, collect the repository owner's real contributions
 # and logos through GitHub's API and the projects' websites, render the colony, and
 # attach the result. Nothing is committed. The Action's own download path is proved by
 # the release workflow instead, against each new release.
@@ -26,11 +26,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run:
-          ./target/release/oss-cells collect "$GITHUB_REPOSITORY_OWNER" --output
+          ./target/release/git-cells collect "$GITHUB_REPOSITORY_OWNER" --output
           cells-snapshot
       - name: Render the colony
         run:
-          ./target/release/oss-cells render cells-snapshot --output-dir
+          ./target/release/git-cells render cells-snapshot --output-dir
           cells-output
       - name: Attach the snapshot and the colony
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

@@ -569,7 +569,7 @@ mod tests {
 
     #[test]
     fn an_svg_never_reads_a_local_file() {
-        let dir = std::env::temp_dir().join(format!("oss-cells-logo-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("git-cells-logo-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         let red = dir.join("red.svg");
         std::fs::write(&red, r#"<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8"><rect width="8" height="8" fill="red"/></svg>"#).unwrap();

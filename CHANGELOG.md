@@ -6,6 +6,12 @@ follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- The project is now called git-cells. GitHub does not redirect an Action whose
+  repository was renamed, so a workflow must say `uses: exdsgift/git-cells@v0`
+  instead of `exdsgift/oss-cells@v0`, and the command is `git-cells`.
+
 ## [0.1.1] - 2026-12-18
 
 ### Fixed
@@ -41,6 +47,6 @@ First release:
 - Release archives for Linux and macOS on x86_64 and aarch64, and Windows on
   x86_64, each with a SHA-256 checksum and a Sigstore attestation bundle.
 
-[Unreleased]: https://github.com/exdsgift/oss-cells/compare/v0.1.1...HEAD
-[0.1.1]: https://github.com/exdsgift/oss-cells/releases/tag/v0.1.1
-[0.1.0]: https://github.com/exdsgift/oss-cells/releases/tag/v0.1.0
+[Unreleased]: https://github.com/exdsgift/git-cells/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/exdsgift/git-cells/releases/tag/v0.1.1
+[0.1.0]: https://github.com/exdsgift/git-cells/releases/tag/v0.1.0

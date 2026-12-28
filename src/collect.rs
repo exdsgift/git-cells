@@ -138,13 +138,13 @@ const SNAPSHOT_FILE: &str = "snapshot.json";
 /// The directory inside the output directory that holds the logos.
 const LOGO_DIR: &str = "logos";
 /// Appended to the output directory's name to name the sibling the new output is built in.
-const STAGING_SUFFIX: &str = ".oss-cells-tmp";
+const STAGING_SUFFIX: &str = ".git-cells-tmp";
 /// Appended to the output directory's name to name the sibling the previous output is
 /// moved to while the new one takes its place.
-const RETIRED_SUFFIX: &str = ".oss-cells-old";
+const RETIRED_SUFFIX: &str = ".git-cells-old";
 
 /// Sent with every download, so a site can tell who is asking.
-const USER_AGENT: &str = "oss-cells (+https://github.com/exdsgift/oss-cells)";
+const USER_AGENT: &str = "git-cells (+https://github.com/exdsgift/git-cells)";
 /// The longest one download may take, in seconds.
 const DOWNLOAD_TIMEOUT_SECONDS: &str = "15";
 /// The longest connecting to a server may take, in seconds.
@@ -849,7 +849,7 @@ fn write_output(
 }
 
 /// The sibling of `out_dir` named after it with `suffix` appended, such as
-/// `snapshot.oss-cells-tmp` beside `snapshot`. An `out_dir` without a name of its own,
+/// `snapshot.git-cells-tmp` beside `snapshot`. An `out_dir` without a name of its own,
 /// such as `.` or `/`, cannot be replaced and is refused.
 fn sibling(out_dir: &Path, suffix: &str) -> Result<PathBuf, CollectError> {
     let Some(name) = out_dir.file_name() else {
@@ -1180,9 +1180,9 @@ mod tests {
             ["0.png", "1.png", "2.png"]
         );
         // Leftovers of a run interrupted before it could clean up.
-        fs::create_dir_all(parent.join("snapshot.oss-cells-tmp/logos")).unwrap();
-        fs::write(parent.join("snapshot.oss-cells-tmp/logos/7.png"), png(255)).unwrap();
-        fs::create_dir_all(parent.join("snapshot.oss-cells-old")).unwrap();
+        fs::create_dir_all(parent.join("snapshot.git-cells-tmp/logos")).unwrap();
+        fs::write(parent.join("snapshot.git-cells-tmp/logos/7.png"), png(255)).unwrap();
+        fs::create_dir_all(parent.join("snapshot.git-cells-old")).unwrap();
         // A trailing slash still names the same directory, not a place inside it.
         let out_dir_with_slash = PathBuf::from(format!("{}/", out_dir.display()));
         let (second, second_logos) = output_with_logos(1);
